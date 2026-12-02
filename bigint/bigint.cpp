@@ -95,7 +95,7 @@ bigint &bigint::operator<<=(const bigint &other) {
 	ss << other._digits;
 	ss >> num;
 
-	if (this->_digits.size() == 0)
+	if (this->_digits == "0" || num == 0)
 		return *this;
 	this->_digits.insert(this->_digits.end(), num, '0');
 	return (*this);
@@ -112,11 +112,7 @@ bigint &bigint::operator>>=(const bigint &other) {
 		return (*this);
 	}
 
-	for (unsigned long i = 0; i < num; i++)
-	{
-		if (this->_digits.size() <= num)
-			this ->_digits.erase(this->_digits.size() - 1);
-	}
+	this->_digits.erase(this->_digits.size() - num);
 	return (*this);
 }
 
